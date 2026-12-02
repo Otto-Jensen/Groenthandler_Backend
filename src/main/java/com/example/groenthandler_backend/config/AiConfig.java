@@ -23,6 +23,12 @@ public class AiConfig {
                         "Bearer " + apiKey)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE,
                         MediaType.APPLICATION_JSON_VALUE)
+                .requestInterceptor((request, body, execution) -> {
+
+                    System.out.println("Request URL: " + request.getURI());
+
+                    return execution.execute(request, body);
+                })
                 .build();
     }
 }
