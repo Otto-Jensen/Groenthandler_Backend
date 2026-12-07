@@ -1,0 +1,67 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "invoice_extraction",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "supplierName": {
+          "type": ["string", "null"]
+        },
+        "supplierCvr": {
+          "type": ["string", "null"]
+        },
+        "invoiceNumber": {
+          "type": ["string", "null"]
+        },
+        "invoiceDate": {
+          "type": ["string", "null"]
+        },
+        "currency": {
+          "type": ["string", "null"]
+        },
+        "invoiceLines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productNumber": {
+                "type": ["string", "null"]
+              },
+              "productName": {
+                "type": ["string", "null"]
+              },
+              "quantity": {
+                "type": ["number", "null"]
+              },
+              "unitPrice": {
+                "type": ["number", "null"]
+              },
+              "unit": {
+                "type": ["string", "null"]
+              }
+            },
+            "required": [
+              "productNumber",
+              "productName",
+              "quantity",
+              "unitPrice",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "supplierName",
+        "supplierCvr",
+        "invoiceNumber",
+        "invoiceDate",
+        "currency",
+        "invoiceLines"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
