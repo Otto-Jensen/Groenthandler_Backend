@@ -33,7 +33,7 @@ public class InvoiceService {
     }
 
 
-    public AICallResponse upload(MultipartFile file) throws IOException {
+    public Invoice upload(MultipartFile file) throws IOException {
 
         if (file.isEmpty()) {
             throw new IllegalArgumentException("Vælg en PDF-faktura.");
@@ -54,6 +54,6 @@ public class InvoiceService {
             throw new IllegalArgumentException("Kun PDF-filer accepteres.");
         }
 
-        return invoiceExtractor.extractInvoice(bytes);
+        return processInvoice(bytes);
     }
 }
