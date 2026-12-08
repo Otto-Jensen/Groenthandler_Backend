@@ -1,17 +1,21 @@
 package com.example.groenthandler_backend.model;
 
 import jakarta.persistence.*;
+import org.springframework.stereotype.Component;
 
 @Entity
+@Table (uniqueConstraints = {@UniqueConstraint(columnNames = {"product_number", "supplier_id"})})
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String name;
+
+    @Column(name = "product_umber")
     private String productNumber;
 
     @ManyToOne
-    @JoinColumn(name= "supplier_id")
+    @JoinColumn(name= "supplier_id", nullable=false)
     private Supplier supplier;
 
     public Product(Integer id, Supplier supplier, String productNumber, String name) {

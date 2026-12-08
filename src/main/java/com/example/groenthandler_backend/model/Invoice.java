@@ -5,17 +5,19 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
+@Table (uniqueConstraints = {@UniqueConstraint(columnNames = {"invoice_number", "supplier_id"})})
 public class Invoice {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(name="invoice_number", nullable = false)
     private String invoiceNumber;
     private LocalDate invoiceDate;
 
     @ManyToOne
-    @JoinColumn(name = "supplier_id")
+    @JoinColumn(name = "supplier_id", nullable = false)
     private Supplier supplier;
 
     public Invoice(Integer id, LocalDate invoiceDate, Supplier supplier, String invoiceNumber) {
