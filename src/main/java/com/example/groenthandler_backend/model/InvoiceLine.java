@@ -15,11 +15,11 @@ public class InvoiceLine {
 
     //skal være many to one, fordi selvom hver invoice line kun har et product, kan et produkt godt være ved mange forskellige invoice lines, fra mange forskellige suppliers.
     @ManyToOne
-    @JoinColumn(name="product_id")
+    @JoinColumn(name="product_id", nullable = false)
     private Product product;
 
     @ManyToOne
-    @JoinColumn(name= "invoice_id")
+    @JoinColumn(name= "invoice_id", nullable = false)
     private Invoice invoice;
 
     public InvoiceLine(Integer id, Invoice invoice, Product product, String unit, BigDecimal unitPrice, BigDecimal quantity) {
