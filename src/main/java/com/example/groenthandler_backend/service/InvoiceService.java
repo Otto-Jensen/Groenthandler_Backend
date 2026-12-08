@@ -1,6 +1,8 @@
 package com.example.groenthandler_backend.service;
 
 import com.example.groenthandler_backend.dto.AICallResponse;
+import com.example.groenthandler_backend.model.Invoice;
+import com.example.groenthandler_backend.validation.InvoiceValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -10,13 +12,28 @@ import java.nio.charset.StandardCharsets;
 @Service
 public class InvoiceService {
 
-    private final InvoiceExtractor extractor;
+    private final InvoiceExtractor invoiceExtractor;
+    private final InvoiceValidator invoiceValidator;
+    private final InvoicePersistenceService invoicePersistenceService;
 
-    public InvoiceService(InvoiceExtractor extractor) {
-        this.extractor = extractor;
+    public InvoiceService(InvoiceExtractor invoiceExtractor, InvoiceValidator invoiceValidator, InvoicePersistenceService invoicePersistenceService) {
+        this.invoiceExtractor = invoiceExtractor;
+        this.invoiceValidator = invoiceValidator;
+        this.invoicePersistenceService = invoicePersistenceService;
     }
 
-    public AICallResponse upload(MultipartFile file) throws IOException {
+    public Invoice processInvoice(byte[] pdfBytes) {
+
+        AICallResponse response =
+                invoiceExtractor.extractInvoice(pdfBytes);
+
+        invoiceValidator.validate(response);
+
+        return invoicePersistenceService.saveInvoice(response);
+    }
+
+
+    public Invoice upload(MultipartFile file) throws IOException {
 
         if (file.isEmpty()) {
             throw new IllegalArgumentException("Vælg en PDF-faktura.");
@@ -37,6 +54,6 @@ public class InvoiceService {
             throw new IllegalArgumentException("Kun PDF-filer accepteres.");
         }
 
-        return extractor.extractInvoice(bytes);
+        return processInvoice(bytes);
     }
 }
