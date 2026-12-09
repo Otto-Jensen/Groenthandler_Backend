@@ -11,7 +11,7 @@ public class Product {
     private Integer id;
     private String name;
 
-    @Column(name = "product_umber")
+    @Column(name = "product_number")
     private String productNumber;
 
     @ManyToOne

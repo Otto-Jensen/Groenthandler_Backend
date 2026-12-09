@@ -9,4 +9,5 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
     Product findByProductNumberAndSupplier(String productNumber, Supplier supplier);
 
     Product findByNameIgnoreCaseAndSupplier(String name, Supplier supplier);
+
 }
