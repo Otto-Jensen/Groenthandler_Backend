@@ -1,6 +1,7 @@
 package com.example.groenthandler_backend.repository;
 
 import com.example.groenthandler_backend.model.InvoiceLine;
+import com.example.groenthandler_backend.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
