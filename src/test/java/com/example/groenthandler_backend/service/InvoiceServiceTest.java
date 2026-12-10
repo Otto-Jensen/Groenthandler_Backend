@@ -1,5 +1,6 @@
 package com.example.groenthandler_backend.service;
 
+import com.example.groenthandler_backend.validation.InvoiceValidator;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
 
@@ -13,8 +14,18 @@ class InvoiceServiceTest {
     private final InvoiceExtractor extractor =
             mock(InvoiceExtractor.class);
 
+    private final InvoiceValidator validator =
+            mock(InvoiceValidator.class);
+
+    private final InvoicePersistenceService persistenceService =
+            mock(InvoicePersistenceService.class);
+
     private final InvoiceService service =
-            new InvoiceService(extractor);
+            new InvoiceService(
+                    extractor,
+                    validator,
+                    persistenceService
+            );
 
     @Test
     void rejectsEmptyFile() {
@@ -32,6 +43,8 @@ class InvoiceServiceTest {
         );
 
         verifyNoInteractions(extractor);
+        verifyNoInteractions(validator);
+        verifyNoInteractions(persistenceService);
     }
 
     @Test
@@ -50,6 +63,8 @@ class InvoiceServiceTest {
         );
 
         verifyNoInteractions(extractor);
+        verifyNoInteractions(validator);
+        verifyNoInteractions(persistenceService);
     }
 
     @Test
