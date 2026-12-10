@@ -9,15 +9,23 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-
 class InvoiceServiceTest {
 
-    private final InvoiceExtractor extractor = mock(InvoiceExtractor.class);
-    private final InvoiceValidator validator = mock(InvoiceValidator.class);
-    private final InvoicePersistenceService persistenceService = mock(InvoicePersistenceService.class);
+    private final InvoiceExtractor extractor =
+            mock(InvoiceExtractor.class);
+
+    private final InvoiceValidator validator =
+            mock(InvoiceValidator.class);
+
+    private final InvoicePersistenceService persistenceService =
+            mock(InvoicePersistenceService.class);
 
     private final InvoiceService service =
-            new InvoiceService(extractor, validator, persistenceService);
+            new InvoiceService(
+                    extractor,
+                    validator,
+                    persistenceService
+            );
 
     @Test
     void rejectsEmptyFile() {
@@ -35,6 +43,8 @@ class InvoiceServiceTest {
         );
 
         verifyNoInteractions(extractor);
+        verifyNoInteractions(validator);
+        verifyNoInteractions(persistenceService);
     }
 
     @Test
@@ -53,6 +63,8 @@ class InvoiceServiceTest {
         );
 
         verifyNoInteractions(extractor);
+        verifyNoInteractions(validator);
+        verifyNoInteractions(persistenceService);
     }
 
     @Test

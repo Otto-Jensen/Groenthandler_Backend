@@ -4,7 +4,8 @@ import com.example.groenthandler_backend.model.Invoice;
 import com.example.groenthandler_backend.model.Supplier;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface InvoiceRepository extends JpaRepository<Invoice, Integer> {
+public interface InvoiceRepository
+        extends JpaRepository<Invoice, Integer> {
 
     boolean existsByInvoiceNumberAndSupplier(String invoiceNumber, Supplier supplier);
 }
