@@ -27,6 +27,7 @@ public class InvoiceMapper {
 
         invoice.setInvoiceNumber(response.invoiceNumber());
         invoice.setInvoiceDate(response.invoiceDate());
+        invoice.setCurrency(response.currency());
         invoice.setSupplier(supplier);
 
         return invoice;
