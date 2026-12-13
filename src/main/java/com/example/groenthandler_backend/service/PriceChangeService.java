@@ -83,4 +83,44 @@ public class PriceChangeService {
 
         return priceChanges;
     }
+
+    public PriceChangeDTO compareInvoiceLine(InvoiceLine currentLine) {
+
+        Product product = currentLine.getProduct();
+
+        InvoiceLine previousLine = invoiceLineRepository.findPreviousPurchase(product, currentLine.getInvoice().getInvoiceDate());
+
+        BigDecimal newPrice = currentLine.getUnitPrice();
+        BigDecimal oldPrice = null;
+        BigDecimal difference = null;
+
+        String status = "NEW";
+
+        if (previousLine != null) {
+
+            oldPrice = previousLine.getUnitPrice();
+            difference = newPrice.subtract(oldPrice);
+
+            int comparison = newPrice.compareTo(oldPrice);
+
+            if (comparison > 0) {
+                status = "INCREASE";
+            } else if (comparison < 0) {
+                status = "DECREASE";
+            } else {
+                status = "UNCHANGED";
+            }
+        }
+
+        return new PriceChangeDTO(
+                product.getId(),
+                product.getName(),
+                product.getSupplier().getName(),
+                oldPrice,
+                newPrice,
+                difference,
+                currentLine.getInvoice().getInvoiceDate(),
+                status
+        );
+    }
 }
