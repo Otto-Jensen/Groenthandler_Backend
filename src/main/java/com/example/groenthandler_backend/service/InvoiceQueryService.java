@@ -75,6 +75,7 @@ public class InvoiceQueryService {
 
         return new InvoiceResponse.InvoiceLineResponse(
                 line.getId(),
+                line.getProduct().getId(),
                 line.getProduct().getProductNumber(),
                 line.getProduct().getName(),
                 line.getQuantity(),
