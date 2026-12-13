@@ -18,7 +18,10 @@ public record InvoiceResponse(
             String productName,
             BigDecimal quantity,
             BigDecimal unitPrice,
-            String unit
+            String unit,
+            BigDecimal previousPrice,
+            BigDecimal priceDifference,
+            String priceStatus
     ) {
     }
 }

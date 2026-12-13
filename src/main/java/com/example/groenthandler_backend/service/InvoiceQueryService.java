@@ -1,6 +1,7 @@
 package com.example.groenthandler_backend.service;
 
 import com.example.groenthandler_backend.dto.InvoiceResponse;
+import com.example.groenthandler_backend.dto.PriceChangeDTO;
 import com.example.groenthandler_backend.model.Invoice;
 import com.example.groenthandler_backend.model.InvoiceLine;
 import com.example.groenthandler_backend.repository.InvoiceRepository;
@@ -20,13 +21,16 @@ public class InvoiceQueryService {
 
     private final InvoiceRepository invoiceRepository;
     private final InvoiceLineRepository invoiceLineRepository;
+    private final PriceChangeService priceChangeService;
 
     public InvoiceQueryService(
             InvoiceRepository invoiceRepository,
-            InvoiceLineRepository invoiceLineRepository) {
+            InvoiceLineRepository invoiceLineRepository,
+            PriceChangeService priceChangeService){
 
         this.invoiceRepository = invoiceRepository;
         this.invoiceLineRepository = invoiceLineRepository;
+        this.priceChangeService = priceChangeService;
     }
 
     // Henter alle fakturaer med nyeste fakturadato først
@@ -70,8 +74,9 @@ public class InvoiceQueryService {
     }
 
     // Omdanner en varelinje til DTO
-    private InvoiceResponse.InvoiceLineResponse mapInvoiceLine(
-            InvoiceLine line) {
+    private InvoiceResponse.InvoiceLineResponse mapInvoiceLine(InvoiceLine line) {
+
+        PriceChangeDTO priceChange = priceChangeService.compareInvoiceLine(line);
 
         return new InvoiceResponse.InvoiceLineResponse(
                 line.getId(),
@@ -79,7 +84,10 @@ public class InvoiceQueryService {
                 line.getProduct().getName(),
                 line.getQuantity(),
                 line.getUnitPrice(),
-                line.getUnit()
+                line.getUnit(),
+                priceChange.oldPrice(),
+                priceChange.difference(),
+                priceChange.status()
         );
     }
 }
