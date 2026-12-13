@@ -14,6 +14,7 @@ public record InvoiceResponse(
 
     public record InvoiceLineResponse(
             Integer id,
+            Integer productId,
             String productNumber,
             String productName,
             BigDecimal quantity,

@@ -26,4 +26,20 @@ public interface InvoiceLineRepository
     LIMIT 1
     """)
     InvoiceLine findPreviousPurchase(@Param("product") Product product, @Param ("invoiceDate") LocalDate invoiceDate);
+
+    // US9 - Henter prishistorik for en vare sorteret kronologisk (ældste først) med valgfri datofiltrering
+    @Query("""
+    SELECT il FROM InvoiceLine il
+    WHERE il.product.id = :productId
+    AND (:fromDate IS NULL OR il.invoice.invoiceDate >= :fromDate)
+    AND (:toDate IS NULL OR il.invoice.invoiceDate <= :toDate)
+    ORDER BY il.invoice.invoiceDate ASC,
+             il.invoice.id ASC,
+             il.id ASC
+    """)
+    List<InvoiceLine> findPriceHistoryByProductId(
+            @Param("productId") Integer productId,
+            @Param("fromDate") LocalDate fromDate,
+            @Param("toDate") LocalDate toDate
+    );
 }
