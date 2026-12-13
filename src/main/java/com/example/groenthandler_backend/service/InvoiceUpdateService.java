@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+
 import java.util.*;
 
 @Service
@@ -18,7 +19,7 @@ public class InvoiceUpdateService {
     private final InvoiceQueryService query;
 
     public InvoiceUpdateService(InvoiceRepository invoices, InvoiceLineRepository lines,
-            ProductRepository products, InvoiceQueryService query) {
+                                ProductRepository products, InvoiceQueryService query) {
         this.invoices = invoices;
         this.lines = lines;
         this.products = products;
@@ -50,8 +51,8 @@ public class InvoiceUpdateService {
             // Varenummer identificerer varen hos leverandøren.
             if (!Objects.equals(number, product.getProductNumber())) {
                 product = number == null
-                    ? products.findByNameIgnoreCaseAndSupplier(name, invoice.getSupplier())
-                    : products.findByProductNumberAndSupplier(number, invoice.getSupplier());
+                        ? products.findByNameIgnoreCaseAndSupplier(name, invoice.getSupplier())
+                        : products.findByProductNumberAndSupplier(number, invoice.getSupplier());
                 if (product == null) {
                     product = new Product();
                     product.setSupplier(invoice.getSupplier());

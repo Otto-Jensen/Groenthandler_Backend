@@ -17,5 +17,6 @@ public record AICallResponse(
             String productName,
             BigDecimal quantity,
             BigDecimal unitPrice,
-            String unit) {}
+            String unit) {
+    }
 }

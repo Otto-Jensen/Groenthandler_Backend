@@ -1,3 +1,4 @@
+
 package com.example.groenthandler_backend.service;
 
 import com.example.groenthandler_backend.validation.InvoiceValidator;
@@ -5,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -83,5 +86,70 @@ class InvoiceServiceTest {
         service.upload(file);
 
         verify(extractor).extractInvoice(bytes);
+    }
+
+    @Test
+    void rejectsDuplicatePdf() throws Exception {
+
+        byte[] bytes = "%PDF-1.7\n"
+                .getBytes(StandardCharsets.US_ASCII);
+
+        MockMultipartFile file = new MockMultipartFile(
+                "file",
+                "duplicate.pdf",
+                "application/pdf",
+                bytes
+        );
+
+        String hash = HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256")
+                        .digest(bytes)
+        );
+
+        when(persistenceService.alreadyUploaded(hash))
+                .thenReturn(true);
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.upload(file)
+        );
+
+        assertEquals(
+                "Denne PDF er allerede registreret.",
+                exception.getMessage()
+        );
+
+        verify(persistenceService).alreadyUploaded(hash);
+        verifyNoMoreInteractions(persistenceService);
+        verifyNoInteractions(extractor);
+        verifyNoInteractions(validator);
+    }
+
+    @Test
+    void checksPdfHash() throws Exception {
+
+        byte[] bytes = "%PDF-1.7\n"
+                .getBytes(StandardCharsets.US_ASCII);
+
+        MockMultipartFile file = new MockMultipartFile(
+                "file",
+                "invoice.pdf",
+                "application/pdf",
+                bytes
+        );
+
+        String hash = HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256")
+                        .digest(bytes)
+        );
+
+        when(persistenceService.alreadyUploaded(hash))
+                .thenReturn(false);
+
+        service.upload(file);
+
+        verify(persistenceService).alreadyUploaded(hash);
+        verify(extractor).extractInvoice(bytes);
+        verify(persistenceService).saveInvoice(isNull(), eq(hash));
     }
 }

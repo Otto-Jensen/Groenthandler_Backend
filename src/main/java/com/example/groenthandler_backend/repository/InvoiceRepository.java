@@ -7,5 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface InvoiceRepository
         extends JpaRepository<Invoice, Integer> {
 
+    boolean existsByPdfHash(String pdfHash);
+
     boolean existsByInvoiceNumberAndSupplier(String invoiceNumber, Supplier supplier);
 }

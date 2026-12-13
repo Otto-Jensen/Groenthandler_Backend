@@ -54,6 +54,18 @@ public class InvoiceService {
             throw new IllegalArgumentException("Kun PDF-filer accepteres.");
         }
 
-        return processInvoice(bytes);
+        String hash;
+        try {
+            hash = java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+        if (invoicePersistenceService.alreadyUploaded(hash)) {
+            throw new IllegalArgumentException("Denne PDF er allerede registreret.");
+        }
+        AICallResponse response = invoiceExtractor.extractInvoice(bytes);
+        invoiceValidator.validate(response);
+        return invoicePersistenceService.saveInvoice(response, hash);
     }
 }

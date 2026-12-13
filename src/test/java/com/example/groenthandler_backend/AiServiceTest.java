@@ -21,7 +21,7 @@ public class AiServiceTest {
     private InvoiceExtractor invoiceExtractor;
 
     @Test
-    void extractArlaInvoice() throws IOException{
+    void extractArlaInvoice() throws IOException {
 
         byte[] pdfBytes = Files.readAllBytes(Path.of("src/main/resources/invoices/Arla_eksempelfaktura (1).pdf"));
 
@@ -32,7 +32,7 @@ public class AiServiceTest {
         assertNotNull(response);
         assertEquals("TEST-2026-10452", response.invoiceNumber());
         assertEquals("DKK", response.currency());
-        assertEquals(10,response.invoiceLines().size());
+        assertEquals(10, response.invoiceLines().size());
 
         assertEquals("100101", response.invoiceLines().getFirst().productNumber());
 

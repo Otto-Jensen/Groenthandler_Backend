@@ -5,16 +5,27 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table (uniqueConstraints = {@UniqueConstraint(columnNames = {"invoice_number", "supplier_id"})})
+@Table(uniqueConstraints = {@UniqueConstraint(columnNames = {"invoice_number", "supplier_id"})})
 public class Invoice {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name="invoice_number", nullable = false)
+    @Column(name = "invoice_number", nullable = false)
     private String invoiceNumber;
     private LocalDate invoiceDate;
+
+    @Column(name = "pdf_hash", length = 64, unique = true)
+    private String pdfHash;
+
+    public String getPdfHash() {
+        return pdfHash;
+    }
+
+    public void setPdfHash(String pdfHash) {
+        this.pdfHash = pdfHash;
+    }
 
 
     @Column(length = 3)
@@ -29,7 +40,7 @@ public class Invoice {
         this.invoiceDate = invoiceDate;
         this.supplier = supplier;
         this.invoiceNumber = invoiceNumber;
-        this.currency=currency;
+        this.currency = currency;
     }
 
     public Invoice() {

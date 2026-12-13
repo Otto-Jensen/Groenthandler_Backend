@@ -45,6 +45,9 @@ public class InvoiceController {
             return ResponseEntity.badRequest()
                     .body(Map.of("message", e.getMessage()));
 
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            return ResponseEntity.status(409)
+                    .body(Map.of("message", "Fakturaen kunne ikke gemmes: konflikt med eksisterende data."));
         } catch (Exception e) {
             return ResponseEntity.status(502)
                     .body(Map.of("message", "Fakturaen kunne ikke behandles. Prøv igen."));

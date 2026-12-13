@@ -66,7 +66,7 @@ class InvoicePersistenceServiceTest {
     }
 
     @Test
-    void saveNewInvoice(){
+    void saveNewInvoice() {
         AICallResponse response = createInvoice("INV-001", "8.40");
 
         Invoice invoice = persistenceService.saveInvoice(response);
@@ -76,7 +76,7 @@ class InvoicePersistenceServiceTest {
         assertEquals(1, supplierRepository.count());
         assertEquals(1, productRepository.count());
         assertEquals(1, invoiceRepository.count());
-        assertEquals(1,invoiceLineRepository.count());
+        assertEquals(1, invoiceLineRepository.count());
 
         InvoiceLine savedLine = invoiceLineRepository.findAll().getFirst();
 
@@ -96,7 +96,7 @@ class InvoicePersistenceServiceTest {
     }
 
     @Test
-    void reuseExistingSupplier(){
+    void reuseExistingSupplier() {
 
         AICallResponse response1 = createInvoice("INV-001", "8.40");
 

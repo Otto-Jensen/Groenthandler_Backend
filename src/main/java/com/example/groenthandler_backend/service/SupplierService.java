@@ -12,7 +12,7 @@ public class SupplierService {
     private final SupplierRepository supplierRepository;
     private final InvoiceMapper invoiceMapper;
 
-    public SupplierService(SupplierRepository supplierRepository, InvoiceMapper invoiceMapper){
+    public SupplierService(SupplierRepository supplierRepository, InvoiceMapper invoiceMapper) {
         this.supplierRepository = supplierRepository;
         this.invoiceMapper = invoiceMapper;
     }
@@ -27,8 +27,7 @@ public class SupplierService {
         if (cvr != null && !cvr.isBlank()) {
             cvr = cvr.strip();
             supplier = supplierRepository.findByCvr(cvr);
-        }
-        else {
+        } else {
 
             cvr = null;
             supplier = supplierRepository.findByNameIgnoreCase(name);

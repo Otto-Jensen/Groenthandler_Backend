@@ -37,6 +37,18 @@ public class InvoicePersistenceService {
 
     @Transactional
     public Invoice saveInvoice(AICallResponse response) {
+        return saveInvoice(response, null);
+    }
+
+    public boolean alreadyUploaded(String hash) {
+        return invoiceRepository.existsByPdfHash(hash);
+    }
+
+    @Transactional
+    public Invoice saveInvoice(AICallResponse response, String hash) {
+        if (hash != null && alreadyUploaded(hash)) {
+            throw new IllegalArgumentException("Denne PDF er allerede registreret.");
+        }
 
         Supplier supplier = supplierService.findOrCreateSupplier(response);
 
@@ -47,6 +59,7 @@ public class InvoicePersistenceService {
         }
 
         Invoice invoice = invoiceMapper.mapToInvoice(response, supplier);
+        invoice.setPdfHash(hash);
         invoice = invoiceRepository.save(invoice);
 
 
