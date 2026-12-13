@@ -53,15 +53,11 @@ public class InvoicePersistenceService {
 
         for (var line : response.invoiceLines()) {
 
-            // US10: Tjek om varen allerede findes hos leverandøren INDEN den oprettes
-            boolean isNew = productRepository
-                    .findByProductNumberAndSupplier(line.productNumber(), supplier)
-                    .isEmpty();
+            Product product =
+                    productService.findOrCreateProduct(line, supplier);
 
-            Product product = productService.findOrCreateProduct(line, supplier);
-
-            InvoiceLine invoiceLine = invoiceMapper.mapToInvoiceLine(line, invoice, product);
-            invoiceLine.setNewProduct(isNew); // <-- Sætter markeringen til US10
+            InvoiceLine invoiceLine =
+                    invoiceMapper.mapToInvoiceLine(line, invoice, product);
 
             invoiceLineRepository.save(invoiceLine);
         }

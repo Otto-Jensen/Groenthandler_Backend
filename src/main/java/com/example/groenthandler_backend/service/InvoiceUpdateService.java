@@ -70,6 +70,21 @@ public class InvoiceUpdateService {
         return query.getInvoiceById(id);
     }
 
+    @Transactional
+    public void deleteInvoice(Integer id) {
+
+        Invoice invoice = invoices.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Fakturaen findes ikke."
+                ));
+
+        lines.deleteAll(lines.findByInvoice_Id(id));
+        lines.flush();
+
+        invoices.delete(invoice);
+    }
+
     private ResponseStatusException bad(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }

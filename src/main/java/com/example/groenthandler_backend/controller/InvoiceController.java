@@ -46,6 +46,8 @@ public class InvoiceController {
                     .body(Map.of("message", e.getMessage()));
 
         } catch (Exception e) {
+            e.printStackTrace();
+
             return ResponseEntity.status(502)
                     .body(Map.of("message", "Fakturaen kunne ikke behandles. Prøv igen."));
         }
