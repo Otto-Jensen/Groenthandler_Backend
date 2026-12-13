@@ -24,16 +24,14 @@ class InvoiceQueryServiceTest {
     private InvoiceRepository invoiceRepository;
     private InvoiceLineRepository invoiceLineRepository;
     private InvoiceQueryService invoiceQueryService;
+    private PriceChangeService priceChangeService;
 
     @BeforeEach
     void setUp() {
         invoiceRepository = mock(InvoiceRepository.class);
         invoiceLineRepository = mock(InvoiceLineRepository.class);
-
-        invoiceQueryService = new InvoiceQueryService(
-                invoiceRepository,
-                invoiceLineRepository
-        );
+        priceChangeService = mock(PriceChangeService.class);
+        invoiceQueryService = new InvoiceQueryService(invoiceRepository, invoiceLineRepository, priceChangeService);
     }
 
     // Test 1 - Henter alle fakturaer
