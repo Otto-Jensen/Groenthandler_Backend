@@ -41,6 +41,7 @@ public class InvoiceUpdateService {
                     || change.quantity() == null || change.quantity().signum() <= 0
                     || change.unitPrice() == null || change.unitPrice().signum() < 0)
                 throw bad("Kontrollér varenavn, antal og pris.");
+
             InvoiceLine line = existing.get(change.id());
 
             Product product = productService.correctProduct(

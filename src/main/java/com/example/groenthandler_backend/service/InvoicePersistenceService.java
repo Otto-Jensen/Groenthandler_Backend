@@ -8,7 +8,7 @@ import com.example.groenthandler_backend.model.Product;
 import com.example.groenthandler_backend.model.Supplier;
 import com.example.groenthandler_backend.repository.InvoiceRepository;
 import com.example.groenthandler_backend.repository.InvoiceLineRepository;
-import com.example.groenthandler_backend.repository.ProductRepository;
+
 
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -21,22 +21,21 @@ public class InvoicePersistenceService {
     private final InvoiceMapper invoiceMapper;
     private final InvoiceRepository invoiceRepository;
     private final InvoiceLineRepository invoiceLineRepository;
-    private final ProductRepository productRepository;
+
 
     public InvoicePersistenceService(
             SupplierService supplierService,
             ProductService productService,
             InvoiceMapper invoiceMapper,
             InvoiceRepository invoiceRepository,
-            InvoiceLineRepository invoiceLineRepository,
-            ProductRepository productRepository) {
+            InvoiceLineRepository invoiceLineRepository) {
 
         this.supplierService = supplierService;
         this.productService = productService;
         this.invoiceMapper = invoiceMapper;
         this.invoiceRepository = invoiceRepository;
         this.invoiceLineRepository = invoiceLineRepository;
-        this.productRepository = productRepository;
+
     }
 
     @Transactional
