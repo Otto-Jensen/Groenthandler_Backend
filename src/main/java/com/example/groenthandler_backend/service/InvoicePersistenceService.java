@@ -53,8 +53,7 @@ public class InvoicePersistenceService {
 
         for (var line : response.invoiceLines()) {
 
-            Product product =
-                    productService.findOrCreateProduct(line, supplier);
+            Product product = productService.findOrCreateProduct(line.productNumber(), line.productName(), supplier);
 
             InvoiceLine invoiceLine =
                     invoiceMapper.mapToInvoiceLine(line, invoice, product);

@@ -14,14 +14,13 @@ import java.util.*;
 public class InvoiceUpdateService {
     private final InvoiceRepository invoices;
     private final InvoiceLineRepository lines;
-    private final ProductRepository products;
+    private final ProductService productService;
     private final InvoiceQueryService query;
 
-    public InvoiceUpdateService(InvoiceRepository invoices, InvoiceLineRepository lines,
-            ProductRepository products, InvoiceQueryService query) {
+    public InvoiceUpdateService(InvoiceRepository invoices, InvoiceLineRepository lines,ProductService productService, InvoiceQueryService query) {
         this.invoices = invoices;
         this.lines = lines;
-        this.products = products;
+        this.productService = productService;
         this.query = query;
     }
 
@@ -43,26 +42,14 @@ public class InvoiceUpdateService {
                     || change.unitPrice() == null || change.unitPrice().signum() < 0)
                 throw bad("Kontrollér varenavn, antal og pris.");
             InvoiceLine line = existing.get(change.id());
-            String number = change.productNumber() == null || change.productNumber().isBlank()
-                    ? null : change.productNumber().strip();
-            String name = change.productName().strip();
-            Product product = line.getProduct();
-            // Varenummer identificerer varen hos leverandøren.
-            if (!Objects.equals(number, product.getProductNumber())) {
-                product = number == null
-                    ? products.findByNameIgnoreCaseAndSupplier(name, invoice.getSupplier())
-                    : products.findByProductNumberAndSupplier(number, invoice.getSupplier());
-                if (product == null) {
-                    product = new Product();
-                    product.setSupplier(invoice.getSupplier());
-                    product.setProductNumber(number);
-                    product.setName(name);
-                    product = products.save(product);
-                }
-                line.setProduct(product);
-            }
-            // Navnerettelse gælder det fælles produkt, også på andre fakturaer.
-            product.setName(name);
+
+            Product product = productService.correctProduct(
+                    line.getProduct(),
+                    change.productNumber(),
+                    change.productName()
+            );
+
+            line.setProduct(product);
             line.setQuantity(change.quantity());
             line.setUnitPrice(change.unitPrice());
         }

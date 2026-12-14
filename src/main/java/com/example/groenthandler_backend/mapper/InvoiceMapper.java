@@ -33,17 +33,6 @@ public class InvoiceMapper {
         return invoice;
     }
 
-    public Product mapToProduct(AICallResponse.ExtractedInvoiceLine line, Supplier supplier) {
-
-        Product product = new Product();
-
-        product.setProductNumber(line.productNumber());
-        product.setName(line.productName());
-        product.setSupplier(supplier);
-
-        return product;
-    }
-
     public InvoiceLine mapToInvoiceLine(
             AICallResponse.ExtractedInvoiceLine line,
             Invoice invoice,

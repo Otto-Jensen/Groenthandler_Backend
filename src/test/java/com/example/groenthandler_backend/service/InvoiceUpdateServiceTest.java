@@ -39,7 +39,10 @@ class InvoiceUpdateServiceTest {
         query = mock(InvoiceQueryService.class);
 
         service = new InvoiceUpdateService(
-                invoices, lines, products, query
+                invoices,
+                lines,
+                new ProductService(products),
+                query
         );
 
         supplier = new Supplier();
