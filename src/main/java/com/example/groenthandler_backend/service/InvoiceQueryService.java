@@ -1,9 +1,9 @@
 package com.example.groenthandler_backend.service;
 
 import com.example.groenthandler_backend.dto.InvoiceResponse;
-import com.example.groenthandler_backend.dto.PriceChangeDTO;
 import com.example.groenthandler_backend.model.Invoice;
 import com.example.groenthandler_backend.model.InvoiceLine;
+import com.example.groenthandler_backend.model.PriceComparison;
 import com.example.groenthandler_backend.repository.InvoiceRepository;
 import com.example.groenthandler_backend.repository.InvoiceLineRepository;
 
@@ -76,7 +76,8 @@ public class InvoiceQueryService {
     // Omdanner en varelinje til DTO
     private InvoiceResponse.InvoiceLineResponse mapInvoiceLine(InvoiceLine line) {
 
-        PriceChangeDTO priceChange = priceChangeService.compareInvoiceLine(line);
+        PriceComparison comparison =
+                priceChangeService.compareInvoiceLine(line);
 
         return new InvoiceResponse.InvoiceLineResponse(
                 line.getId(),
@@ -86,9 +87,10 @@ public class InvoiceQueryService {
                 line.getQuantity(),
                 line.getUnitPrice(),
                 line.getUnit(),
-                priceChange.oldPrice(),
-                priceChange.difference(),
-                priceChange.status()
+                comparison.previousPrice(),
+                comparison.difference(),
+                comparison.status(),
+                comparison.percentage()
         );
     }
 }

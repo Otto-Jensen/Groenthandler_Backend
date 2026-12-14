@@ -14,8 +14,6 @@ public interface InvoiceLineRepository
 
     List<InvoiceLine> findByInvoice_Id(Integer invoiceId);
 
-    List<InvoiceLine> findTop2ByProductOrderByInvoiceInvoiceDateDescIdDesc(Product product);
-
     @Query("""
     SELECT il FROM InvoiceLine il
     WHERE il.product = :product
