@@ -41,7 +41,7 @@ public class InvoicePersistenceService {
     @Transactional
     public Invoice saveInvoice(AICallResponse response) {
 
-        Supplier supplier = supplierService.findOrCreateSupplier(response);
+        Supplier supplier = supplierService.findOrCreateSupplier(response.supplierCvr(), response.supplierName());
 
         if (invoiceRepository.existsByInvoiceNumberAndSupplier(response.invoiceNumber(), supplier)) {
             throw new IllegalArgumentException("Invoice has already been registered");

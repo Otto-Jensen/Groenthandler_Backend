@@ -14,6 +14,13 @@ public record InvoiceResponse(
         List<InvoiceLineResponse> invoiceLines
 ) {
 
+    public record InvoiceSummary(
+            Integer id,
+            String invoiceNumber,
+            String supplierName,
+            LocalDate invoiceDate
+    ) {}
+
     public record InvoiceLineResponse(
             Integer id,
             Integer productId,

@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class InvoiceServiceTest {
+class InvoiceImportServiceTest {
 
     private final InvoiceExtractor extractor =
             mock(InvoiceExtractor.class);
@@ -20,8 +20,8 @@ class InvoiceServiceTest {
     private final InvoicePersistenceService persistenceService =
             mock(InvoicePersistenceService.class);
 
-    private final InvoiceService service =
-            new InvoiceService(
+    private final InvoiceImportService service =
+            new InvoiceImportService(
                     extractor,
                     validator,
                     persistenceService

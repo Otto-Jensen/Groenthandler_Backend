@@ -22,9 +22,12 @@ public class ProductService {
         String number = normalizeNumber(productNumber);
         String name = productName.strip();
 
-        Product product = number == null
-                ? productRepository.findByNameIgnoreCaseAndSupplier(name, supplier)
-                : productRepository.findByProductNumberAndSupplier(number, supplier);
+        Product product;
+        if (number == null) {
+            product = productRepository.findByNameIgnoreCaseAndSupplier(name, supplier);
+        } else {
+            product = productRepository.findByProductNumberAndSupplier(number, supplier);
+        }
 
         if (product != null) {
             return product;
@@ -51,8 +54,9 @@ public class ProductService {
     }
 
     private String normalizeNumber(String number) {
-        return number == null || number.isBlank()
-                ? null
-                : number.strip();
+        if (number == null || number.isBlank()) {
+            return null;
+        }
+        return number.strip();
     }
 }

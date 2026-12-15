@@ -23,15 +23,17 @@ class InvoiceQueryServiceTest {
 
     private InvoiceRepository invoiceRepository;
     private InvoiceLineRepository invoiceLineRepository;
-    private InvoiceQueryService invoiceQueryService;
-    private PriceChangeService priceChangeService;
+    private InvoiceService invoiceQueryService;
+    private PriceService priceService;
 
     @BeforeEach
     void setUp() {
-        invoiceRepository = mock(InvoiceRepository.class);
-        invoiceLineRepository = mock(InvoiceLineRepository.class);
-        priceChangeService = mock(PriceChangeService.class);
-        invoiceQueryService = new InvoiceQueryService(invoiceRepository, invoiceLineRepository, priceChangeService);
+        invoiceQueryService = new InvoiceService(
+                invoiceRepository,
+                invoiceLineRepository,
+                priceService,
+                mock(ProductService.class)
+        );
     }
 
     // Test 1 - Henter alle fakturaer
@@ -40,18 +42,15 @@ class InvoiceQueryServiceTest {
 
         Invoice invoice = createInvoice();
 
-        when(invoiceRepository.findAll(any(Sort.class)))
-                .thenReturn(List.of(invoice));
+        when(invoiceRepository.findAll(any(Sort.class))).thenReturn(List.of(invoice));
 
-        when(invoiceLineRepository.findByInvoice_Id(1))
-                .thenReturn(List.of());
-
-        List<InvoiceResponse> result =
-                invoiceQueryService.getAllInvoices();
+        List<InvoiceResponse.InvoiceSummary> result = invoiceQueryService.getAllInvoices();
 
         assertEquals(1, result.size());
         assertEquals("9636", result.get(0).invoiceNumber());
         assertEquals("Leziz Food ApS", result.get(0).supplierName());
+        verifyNoInteractions(invoiceLineRepository);
+        verifyNoInteractions(priceService);
     }
 
     // Test 2 - Kontrollerer sortering efter fakturadato
@@ -121,7 +120,7 @@ class InvoiceQueryServiceTest {
         when(invoiceRepository.findAll(any(Sort.class)))
                 .thenReturn(List.of());
 
-        List<InvoiceResponse> result =
+        List<InvoiceResponse.InvoiceSummary> result =
                 invoiceQueryService.getAllInvoices();
 
         assertTrue(result.isEmpty());

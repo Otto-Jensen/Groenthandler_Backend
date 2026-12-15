@@ -1,9 +1,9 @@
 package com.example.groenthandler_backend.controller;
 
 import com.example.groenthandler_backend.dto.InvoiceResponse;
+import com.example.groenthandler_backend.dto.InvoiceUpdateRequest;
+import com.example.groenthandler_backend.service.InvoiceImportService;
 import com.example.groenthandler_backend.service.InvoiceService;
-import com.example.groenthandler_backend.service.InvoiceQueryService;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,54 +20,61 @@ import java.util.List;
 })
 public class InvoiceController {
 
-    private final InvoiceService service;
+    private final InvoiceService invoiceService;
+    private final InvoiceImportService invoiceImportService;
 
-    // US7
-    private final InvoiceQueryService invoiceQueryService;
-
-    // OPDATERET CONSTRUCTOR
     public InvoiceController(
-            InvoiceService service,
-            InvoiceQueryService invoiceQueryService) {
+            InvoiceService invoiceService,
+            InvoiceImportService invoiceImportService) {
 
-        this.service = service;
-        this.invoiceQueryService = invoiceQueryService;
+        this.invoiceService = invoiceService;
+        this.invoiceImportService = invoiceImportService;
     }
 
-    // US1 - Upload af faktura
     @PostMapping(value = "/upload", consumes = "multipart/form-data")
     public ResponseEntity<?> upload(@RequestParam("file") MultipartFile file) {
 
         try {
-            return ResponseEntity.ok(service.upload(file));
+            return ResponseEntity.ok(invoiceImportService.upload(file));
 
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("message", e.getMessage()));
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
 
         } catch (Exception e) {
             e.printStackTrace();
 
-            return ResponseEntity.status(502)
-                    .body(Map.of("message", "Fakturaen kunne ikke behandles. Prøv igen."));
+            return ResponseEntity.status(502).body(Map.of("message", "Fakturaen kunne ikke behandles. Prøv igen."));
         }
     }
 
-    //  Henter alle gemte fakturaer
     @GetMapping
-    public List<InvoiceResponse> getAllInvoices() {
-        return invoiceQueryService.getAllInvoices();
+    public List<InvoiceResponse.InvoiceSummary> getAllInvoices() {
+        return invoiceService.getAllInvoices();
     }
 
-    // Henter en bestemt faktura
     @GetMapping("/{id}")
     public InvoiceResponse getInvoiceById(@PathVariable Integer id) {
-        return invoiceQueryService.getInvoiceById(id);
+
+        return invoiceService.getInvoiceById(id);
+    }
+
+    @PutMapping("/{id}")
+    public InvoiceResponse update(@PathVariable Integer id, @RequestBody InvoiceUpdateRequest request) {
+
+        return invoiceService.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteInvoice(@PathVariable Integer id) {
+
+        invoiceService.deleteInvoice(id);
+
+        return ResponseEntity.noContent().build();
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<?> tooLarge() {
-        return ResponseEntity.status(413)
-                .body(Map.of("message", "Filen er for stor."));
+
+        return ResponseEntity.status(413).body(Map.of("message", "Filen er for stor."));
     }
 }
