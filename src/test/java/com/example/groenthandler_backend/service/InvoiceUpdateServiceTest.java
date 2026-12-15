@@ -22,8 +22,7 @@ class InvoiceUpdateServiceTest {
     private InvoiceRepository invoices;
     private InvoiceLineRepository lines;
     private ProductRepository products;
-    private InvoiceQueryService query;
-    private InvoiceUpdateService service;
+    private InvoiceService service;
 
     private Invoice invoice;
     private InvoiceLine line;
@@ -32,14 +31,19 @@ class InvoiceUpdateServiceTest {
 
     @BeforeEach
     void setUp() {
+        PriceService priceService =
+                mock(PriceService.class);
 
-        invoices = mock(InvoiceRepository.class);
-        lines = mock(InvoiceLineRepository.class);
-        products = mock(ProductRepository.class);
-        query = mock(InvoiceQueryService.class);
+        when(priceService.compareInvoiceLine(any(InvoiceLine.class)))
+                .thenReturn(new PriceComparison(
+                        null, null, null, PriceStatus.NEW
+                ));
 
-        service = new InvoiceUpdateService(
-                invoices, lines, products, query
+        service = new InvoiceService(
+                invoices,
+                lines,
+                priceService,
+                new ProductService(products)
         );
 
         supplier = new Supplier();
@@ -83,7 +87,6 @@ class InvoiceUpdateServiceTest {
         );
 
         verify(lines).flush();
-        verify(query).getInvoiceById(1);
     }
 
     // Test 2 - Ændring af varenavn

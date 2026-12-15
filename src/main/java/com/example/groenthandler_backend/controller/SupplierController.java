@@ -15,11 +15,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/suppliers")
 @CrossOrigin(origins = {"http://localhost:63342", "http://127.0.0.1:63342"})
-public class SupplierOverviewController {
+public class SupplierController {
 
     private final SupplierOverviewService service;
 
-    public SupplierOverviewController(SupplierOverviewService service) {
+    public SupplierController(SupplierOverviewService service) {
         this.service = service;
     }
 

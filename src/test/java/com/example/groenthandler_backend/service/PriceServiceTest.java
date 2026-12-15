@@ -22,11 +22,11 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class PriceHistoryServiceTest {
+class PriceServiceTest {
 
     private ProductRepository productRepository;
     private InvoiceLineRepository invoiceLineRepository;
-    private PriceHistoryService priceHistoryService;
+    private PriceService priceHistoryService;
 
     private Supplier supplier;
     private Product product;
@@ -41,7 +41,7 @@ class PriceHistoryServiceTest {
                 ZoneId.systemDefault()
         );
 
-        priceHistoryService = new PriceHistoryService(
+        priceHistoryService = new PriceService(
                 productRepository,
                 invoiceLineRepository,
                 fixedClock

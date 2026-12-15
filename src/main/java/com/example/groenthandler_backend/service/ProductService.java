@@ -1,52 +1,62 @@
 package com.example.groenthandler_backend.service;
 
-import com.example.groenthandler_backend.dto.AICallResponse;
-import com.example.groenthandler_backend.mapper.InvoiceMapper;
 import com.example.groenthandler_backend.model.Product;
 import com.example.groenthandler_backend.model.Supplier;
 import com.example.groenthandler_backend.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+
 @Service
 public class ProductService {
 
     private final ProductRepository productRepository;
-    private final InvoiceMapper invoiceMapper;
 
-    public ProductService(ProductRepository productRepository, InvoiceMapper invoiceMapper) {
+    public ProductService(ProductRepository productRepository) {
         this.productRepository = productRepository;
-        this.invoiceMapper = invoiceMapper;
     }
 
-    public Product findOrCreateProduct(AICallResponse.ExtractedInvoiceLine line, Supplier supplier) {
+    public Product findOrCreateProduct(
+            String productNumber, String productName, Supplier supplier) {
+
+        String number = normalizeNumber(productNumber);
+        String name = productName.strip();
 
         Product product;
-
-        String productNumber = line.productNumber();
-        String name = line.productName().strip();
-
-        if (productNumber != null && !productNumber.isBlank()) {
-
-            productNumber = productNumber.strip();
-
-            product = productRepository.findByProductNumberAndSupplier(productNumber, supplier);
-
-        } else {
-
-            productNumber = null;
-
+        if (number == null) {
             product = productRepository.findByNameIgnoreCaseAndSupplier(name, supplier);
+        } else {
+            product = productRepository.findByProductNumberAndSupplier(number, supplier);
         }
 
         if (product != null) {
             return product;
         }
 
-        product = invoiceMapper.mapToProduct(line, supplier);
+        return productRepository.save(
+                new Product(null, supplier, number, name)
+        );
+    }
 
-        product.setProductNumber(productNumber);
-        product.setName(name);
+    public Product correctProduct(
+            Product product, String productNumber, String productName) {
 
-        return productRepository.save(product);
+        String number = normalizeNumber(productNumber);
+
+        if (!Objects.equals(number, product.getProductNumber())) {
+            product = findOrCreateProduct(number, productName, product.getSupplier()
+            );
+        }
+
+        product.setName(productName.strip());
+
+        return product;
+    }
+
+    private String normalizeNumber(String number) {
+        if (number == null || number.isBlank()) {
+            return null;
+        }
+        return number.strip();
     }
 }

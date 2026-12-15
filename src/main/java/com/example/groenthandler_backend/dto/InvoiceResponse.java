@@ -1,5 +1,7 @@
 package com.example.groenthandler_backend.dto;
 
+import com.example.groenthandler_backend.model.PriceStatus;
+
 import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.util.List;
@@ -12,6 +14,13 @@ public record InvoiceResponse(
         List<InvoiceLineResponse> invoiceLines
 ) {
 
+    public record InvoiceSummary(
+            Integer id,
+            String invoiceNumber,
+            String supplierName,
+            LocalDate invoiceDate
+    ) {}
+
     public record InvoiceLineResponse(
             Integer id,
             Integer productId,
@@ -22,7 +31,7 @@ public record InvoiceResponse(
             String unit,
             BigDecimal previousPrice,
             BigDecimal priceDifference,
-            String priceStatus
-    ) {
-    }
+            PriceStatus priceStatus,
+            BigDecimal pricePercentage
+    ) {}
 }

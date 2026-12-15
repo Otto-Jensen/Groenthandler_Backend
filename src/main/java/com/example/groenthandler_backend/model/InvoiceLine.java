@@ -12,7 +12,6 @@ public class InvoiceLine {
     private BigDecimal quantity;
     private BigDecimal unitPrice;
     private String unit;
-    private boolean isNewProduct;
 
     // skal være many to one, fordi selvom hver invoice line kun har et product, kan et produkt godt være ved mange forskellige invoice lines, fra mange forskellige suppliers.
     @ManyToOne
@@ -23,14 +22,14 @@ public class InvoiceLine {
     @JoinColumn(name = "invoice_id")
     private Invoice invoice;
 
-    public InvoiceLine(Integer id, Invoice invoice, Product product, String unit, BigDecimal unitPrice, BigDecimal quantity, boolean isNewProduct) {
+    public InvoiceLine(Integer id, Invoice invoice, Product product, String unit, BigDecimal unitPrice, BigDecimal quantity) {
         this.id = id;
         this.invoice = invoice;
         this.product = product;
         this.unit = unit;
         this.unitPrice = unitPrice;
         this.quantity = quantity;
-        this.isNewProduct = isNewProduct;
+
     }
 
     public InvoiceLine() {
@@ -84,11 +83,4 @@ public class InvoiceLine {
         this.unitPrice = unitPrice;
     }
 
-    public boolean isNewProduct() {
-        return isNewProduct;
-    }
-
-    public void setNewProduct(boolean newProduct) {
-        isNewProduct = newProduct;
-    }
 }

@@ -17,32 +17,30 @@ public class SupplierService {
         this.invoiceMapper = invoiceMapper;
     }
 
-    public Supplier findOrCreateSupplier(AICallResponse response) {
+    public Supplier findOrCreateSupplier(String cvr, String name) {
+
+        name = name.strip();
+
+        if(cvr==null || cvr.isBlank()){
+            cvr = null;
+        }else{
+            cvr=cvr.strip();
+        }
 
         Supplier supplier;
 
-        String cvr = response.supplierCvr();
-        String name = response.supplierName().strip();
-
-        if (cvr != null && !cvr.isBlank()) {
-            cvr = cvr.strip();
-            supplier = supplierRepository.findByCvr(cvr);
-        }
-        else {
-
-            cvr = null;
+        if(cvr==null){
             supplier = supplierRepository.findByNameIgnoreCase(name);
+        }else{
+            supplier = supplierRepository.findByCvr(cvr);
         }
 
         if (supplier != null) {
             return supplier;
         }
 
-        supplier = invoiceMapper.mapToSupplier(response);
-
-        supplier.setCvr(cvr);
-        supplier.setName(name);
-
-        return supplierRepository.save(supplier);
+        return supplierRepository.save(new Supplier(null, cvr, name)
+        );
     }
+
 }

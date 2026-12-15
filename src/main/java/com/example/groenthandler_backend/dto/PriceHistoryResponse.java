@@ -1,5 +1,7 @@
 package com.example.groenthandler_backend.dto;
 
+import com.example.groenthandler_backend.model.PriceComparison;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -9,7 +11,9 @@ public record PriceHistoryResponse(
         String productNumber,
         String productName,
         String supplierName,
-        List<PriceHistoryEntry> priceHistory
+        List<PriceHistoryEntry> priceHistory,
+        PriceComparison periodComparison,
+        boolean comparableSeries
 ) {
 
     public record PriceHistoryEntry(
@@ -21,7 +25,7 @@ public record PriceHistoryResponse(
             BigDecimal unitPrice,
             BigDecimal quantity,
             String unit,
-            String currency
-    ) {
-    }
+            String currency,
+            PriceComparison comparison
+    ) {}
 }
